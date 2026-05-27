@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memory-blocks"
+version = "0.1.0"
+description = "CLI tool + engine for managing Markdown memory blocks with YAML frontmatter"
+readme = {file = "README.md", content-type = "text/markdown"}
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Developer", email = "dev@example.com"},
+]
+keywords = ["memory", "debugging", "cli", "markdown", "yaml"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "PyYAML>=6.0",
+    "click>=8.1",
+    "pydantic>=2.0",
+    "pathspec>=0.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/example/memory-blocks"
+Repository = "https://github.com/example/memory-blocks.git"
+
+[project.scripts]
+memory-blocks = "memory_blocks.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "mypy>=1.0",
+    "ruff>=0.1.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+memory_blocks = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
